@@ -319,7 +319,7 @@
     <header>
       <p class="eyebrow">Wally — Personal Finance</p>
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: April 2026 &nbsp;·&nbsp; Effective immediately upon use</p>
+      <p class="meta">Last updated: December 2026 &nbsp;·&nbsp; Effective immediately upon use</p>
     </header>
 
     <!-- TOC -->
@@ -400,10 +400,10 @@
               <td>To Google's OAuth endpoints only — we never see your password</td>
             </tr>
             <tr>
-              <td>Currency codes</td>
+              <td>Exchange rates</td>
               <td>Fetch live exchange rates</td>
-              <td>Cached on-device (&lt; 1 hour TTL)</td>
-              <td>Currency code pairs sent to exchangerate.host — no personal data</td>
+              <td>Cached on-device, refreshed about once a day</td>
+              <td>No personal data — the App downloads one public list of rates from jsDelivr or Cloudflare Pages, the same for every user</td>
             </tr>
           </tbody>
         </table>
@@ -477,10 +477,10 @@
           </thead>
           <tbody>
             <tr>
-              <td>exchangerate.host</td>
-              <td>Live currency exchange rates</td>
-              <td>Currency code pairs only — no user identifiers</td>
-              <td><a href="https://exchangerate.host/privacy" target="_blank" rel="noopener">exchangerate.host/privacy</a></td>
+              <td>jsDelivr, with Cloudflare Pages as fallback</td>
+              <td>Download daily exchange rates published by the open-source <a href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener">exchange-api</a> project</td>
+              <td>None from the App; as with any web request, the host can see your IP address</td>
+              <td><a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsdelivr.com</a>, <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com</a></td>
             </tr>
             <tr>
               <td>Google Sign-In &amp; Drive API</td>
