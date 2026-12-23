@@ -384,8 +384,8 @@
             <tr>
               <td>Microphone / voice audio</td>
               <td>Voice-input (speech to text)</td>
-              <td>Processed in RAM, never written to disk</td>
-              <td>No — runs fully on-device</td>
+              <td>Not stored by Wally</td>
+              <td>Possibly — audio is handled by your phone's speech recognition service, which may process it on the device or on Google's or Apple's servers. Wally does not store the audio</td>
             </tr>
             <tr>
               <td>Biometric / PIN</td>
@@ -398,6 +398,30 @@
               <td>Authenticate Google Drive backup (optional)</td>
               <td>Held in memory for session; not written to our servers</td>
               <td>To Google's OAuth endpoints only — we never see your password</td>
+            </tr>
+            <tr>
+              <td>Location<br><em>(optional)</em></td>
+              <td>Tag transactions with where they happened and show them on a map</td>
+              <td>On-device with the transaction, and in your backups</td>
+              <td>To find a place name, coordinates or search text are sent to your phone's geocoding service, normally run by Google or Apple</td>
+            </tr>
+            <tr>
+              <td>Maps</td>
+              <td>Show the location picker and the spending map</td>
+              <td>Not stored by Wally</td>
+              <td>When a map is shown, CARTO receives the map area being viewed and your IP address. It does not receive your transactions</td>
+            </tr>
+            <tr>
+              <td>Gold and silver prices<br><em>(optional)</em></td>
+              <td>Value your precious metals</td>
+              <td>Prices and holdings on-device</td>
+              <td>Prices are downloaded from gold-api.com, which can see your IP address. Your holdings are not sent</td>
+            </tr>
+            <tr>
+              <td>Bug reports<br><em>(optional)</em></td>
+              <td>Help us fix problems you report</td>
+              <td>In Google Forms, once you send the form</td>
+              <td>Opens a Google Form pre-filled with your app version, operating system version and language. Nothing is submitted until you send it</td>
             </tr>
             <tr>
               <td>Exchange rates</td>
@@ -421,10 +445,10 @@
       <p>All data is used solely to provide the features you actively use:</p>
       <ul>
         <li><strong>Financial records</strong> — displayed in the transaction list, charts, budgets, and reports inside the App.</li>
-        <li><strong>Voice audio</strong> — converted to text on-device and discarded immediately. The transcript pre-fills the transaction form.</li>
+        <li><strong>Voice audio</strong> — converted to text by your phone's speech recognition service. Wally does not keep the audio. The transcript pre-fills the transaction form.</li>
         <li><strong>Biometric / PIN</strong> — validates your identity to unlock the App.</li>
-        <li><strong>Google account</strong> — authorises writing your encrypted backup file to your own Google Drive. We do not read any other files in your Drive.</li>
-        <li><strong>Currency codes</strong> — passed to a public exchange-rate API to retrieve the current conversion rate.</li>
+        <li><strong>Google account</strong> — authorises writing your backup file to your own Google Drive. We do not read any other files in your Drive.</li>
+        <li><strong>Location</strong> — if you turn on location recording or pick a place, it is saved with the transaction and shown on your spending map.</li>
       </ul>
       <p>
         We do not use any data for profiling, targeted advertising, or sharing with third
@@ -449,6 +473,8 @@
         <strong>Google Drive backup.</strong> If you enable the optional backup feature, your
         data is uploaded to your personal Google Drive account — an account that only you
         control. We do not have access to your Drive, your backup files, or their contents.
+        Manual backups are encrypted when you protect them with a PIN. Automatic backups and attached
+        photos are not encrypted by Wally.
       </p>
       <p>
         <strong>Data deletion.</strong> Because we hold no data on our servers, deleting the
@@ -461,8 +487,9 @@
     <section id="third-party">
       <h2>5. Third-Party Services</h2>
       <p>
-        Wally integrates with a minimal number of third-party services. None of them receive
-        your personal financial data.
+        Wally integrates with a minimal number of third-party services. Apart from
+        your own optional Google Drive backup and what you say during voice input, none of
+        them receive your financial data.
       </p>
 
       <div class="table-wrap">
@@ -489,10 +516,34 @@
               <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
             </tr>
             <tr>
-              <td>On-device speech-to-text</td>
+              <td>Your phone's speech recognition service (normally Google or Apple)</td>
               <td>Convert microphone audio to text for voice input</td>
-              <td>None — processed on-device only</td>
-              <td>N/A</td>
+              <td>Microphone audio while you are speaking to Wally; it may be processed on the device or on the provider's servers</td>
+              <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>, <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></td>
+            </tr>
+            <tr>
+              <td>Your phone's geocoding service (normally Google or Apple)</td>
+              <td>Turn coordinates into place names, and place searches into coordinates</td>
+              <td>Coordinates or the text you search for</td>
+              <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>, <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></td>
+            </tr>
+            <tr>
+              <td>CARTO</td>
+              <td>Map images</td>
+              <td>The map area being viewed; CARTO can also see your IP address</td>
+              <td><a href="https://carto.com/privacy" target="_blank" rel="noopener">carto.com/privacy</a></td>
+            </tr>
+            <tr>
+              <td>gold-api.com</td>
+              <td>Gold and silver prices (only if you turn on precious metals)</td>
+              <td>None from the App; as with any web request, the host can see your IP address</td>
+              <td><a href="https://gold-api.com" target="_blank" rel="noopener">gold-api.com</a></td>
+            </tr>
+            <tr>
+              <td>Google Forms</td>
+              <td>Bug reports you choose to send</td>
+              <td>App version, operating system version, language, and what you write in the form</td>
+              <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
             </tr>
           </tbody>
         </table>
