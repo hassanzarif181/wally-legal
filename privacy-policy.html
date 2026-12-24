@@ -349,7 +349,8 @@
         Wally is designed as a <strong>privacy-first, offline-first application</strong>. The
         App does not operate servers, does not collect analytics, does not serve advertising,
         and does not share your financial information with anyone. Your data lives on your
-        device unless you explicitly choose to back it up to your own Google Drive account.
+        device unless you choose to send it somewhere, for example by backing it up to your own
+        Google Drive account or by using an optional feature described below.
       </p>
       <p>
         By using Wally you agree to this policy. If you do not agree, please uninstall the App.
@@ -379,7 +380,13 @@
               <td>Financial records<br><em>(transactions, wallets, budgets)</em></td>
               <td>Core app functionality</td>
               <td>On-device (SQLite)</td>
-              <td>No — unless you enable Google Drive backup</td>
+              <td>No — unless you enable Google Drive backup, or export or share a file yourself</td>
+            </tr>
+            <tr>
+              <td>Photos, camera and files<br><em>(optional)</em></td>
+              <td>Attach receipts and documents to a transaction</td>
+              <td>On-device with the transaction, and in your backups. Wally only receives the photos and files you take or pick</td>
+              <td>No — unless you enable Google Drive backup, or export or share a file yourself</td>
             </tr>
             <tr>
               <td>Microphone / voice audio</td>
@@ -391,19 +398,19 @@
               <td>Biometric / PIN</td>
               <td>App lock and authentication</td>
               <td>On-device via system APIs; PIN stored as hash only</td>
-              <td>No</td>
+              <td>Biometrics: no. The hash of your PIN is part of any backup you make</td>
             </tr>
             <tr>
-              <td>Google account name &amp; email</td>
-              <td>Authenticate Google Drive backup (optional)</td>
-              <td>Held in memory for session; not written to our servers</td>
-              <td>To Google's OAuth endpoints only — we never see your password</td>
+              <td>Google account name, email &amp; profile picture<br><em>(optional)</em></td>
+              <td>Sign in for Google Drive backup and show which account is connected</td>
+              <td>On-device, so you stay signed in until you sign out; we have no servers and never receive it</td>
+              <td>Only between your device and Google — we never see your password</td>
             </tr>
             <tr>
               <td>Location<br><em>(optional)</em></td>
               <td>Tag transactions with where they happened and show them on a map</td>
               <td>On-device with the transaction, and in your backups</td>
-              <td>To find a place name, coordinates or search text are sent to your phone's geocoding service, normally run by Google or Apple</td>
+              <td>To find a place name, coordinates or search text are sent to your phone's geocoding service, normally run by Google or Apple. If you open a place in a maps app, its coordinates and name are passed to that app</td>
             </tr>
             <tr>
               <td>Maps</td>
@@ -434,8 +441,9 @@
       </div>
 
       <div class="highlight-box">
-        <strong>We do not collect:</strong> your name, phone number, contacts, photos, browsing
-        history, installed apps, advertising identifiers, or crash/analytics telemetry of any kind.
+        <strong>We, the developer, do not receive any of the data above</strong>, except a bug report you
+        choose to send. Wally never accesses your phone number, contacts, browsing history,
+        installed apps or advertising identifiers, and contains no crash or analytics telemetry of any kind.
       </div>
     </section>
 
@@ -447,7 +455,8 @@
         <li><strong>Financial records</strong> — displayed in the transaction list, charts, budgets, and reports inside the App.</li>
         <li><strong>Voice audio</strong> — converted to text by your phone's speech recognition service. Wally does not keep the audio. The transcript pre-fills the transaction form.</li>
         <li><strong>Biometric / PIN</strong> — validates your identity to unlock the App.</li>
-        <li><strong>Google account</strong> — authorises writing your backup file to your own Google Drive. We do not read any other files in your Drive.</li>
+        <li><strong>Google account</strong> — authorises writing your backups to your own Google Drive and reading them back when you restore. Wally cannot see any other files in your Drive.</li>
+        <li><strong>Photos and files</strong> — shown with the transaction you attached them to.</li>
         <li><strong>Location</strong> — if you turn on location recording or pick a place, it is saved with the transaction and shown on your spending map.</li>
       </ul>
       <p>
@@ -473,8 +482,21 @@
         <strong>Google Drive backup.</strong> If you enable the optional backup feature, your
         data is uploaded to your personal Google Drive account — an account that only you
         control. We do not have access to your Drive, your backup files, or their contents.
-        Manual backups are encrypted when you protect them with a PIN. Automatic backups and attached
-        photos are not encrypted by Wally.
+        If you have set an app PIN, Drive backups, including automatic ones, are encrypted with it before
+        they leave your device. Without an app PIN, the backup file is not encrypted by Wally.
+        Attached photos and files are always encrypted before upload, but the key to open them is
+        kept inside the backup file, so they are only as well protected as that file.
+      </p>
+      <p>
+        <strong>Backup files you save or share.</strong> A backup you save to your device or share
+        yourself is encrypted only if you protect it with a PIN.
+      </p>
+      <p>
+        <strong>System backups.</strong> On Android, Wally opts out of the system's automatic cloud
+        backup, so your records are not copied to your Google account that way. Moving to a new phone
+        with your phone maker's transfer tool may still copy Wally's data directly between your
+        devices. On iPhone, Wally's data can be part of your device backup if you have turned on
+        iCloud Backup.
       </p>
       <p>
         <strong>Data deletion.</strong> Because we hold no data on our servers, deleting the
@@ -488,7 +510,7 @@
       <h2>5. Third-Party Services</h2>
       <p>
         Wally integrates with a minimal number of third-party services. Apart from
-        your own optional Google Drive backup and what you say during voice input, none of
+        your own optional Google Drive backup, what you say during voice input, and what you write in a bug report, none of
         them receive your financial data.
       </p>
 
@@ -512,7 +534,7 @@
             <tr>
               <td>Google Sign-In &amp; Drive API</td>
               <td>Optional backup to your personal Drive</td>
-              <td>OAuth token exchange only; backup file written to your Drive</td>
+              <td>Sign-in with your Google account (name, email, profile picture), and your backup and attached files, written to your own Drive</td>
               <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
             </tr>
             <tr>
@@ -538,6 +560,12 @@
               <td>Gold and silver prices (only if you turn on precious metals)</td>
               <td>None from the App; as with any web request, the host can see your IP address</td>
               <td><a href="https://gold-api.com" target="_blank" rel="noopener">gold-api.com</a></td>
+            </tr>
+            <tr>
+              <td>Your maps app (such as Google Maps or Apple Maps)</td>
+              <td>Open the place of a transaction, only when you tap the map button</td>
+              <td>The coordinates and name of that place</td>
+              <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>, <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></td>
             </tr>
             <tr>
               <td>Google Forms</td>
